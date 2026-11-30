@@ -1,5 +1,6 @@
 package com.murat.kredibasvuru.common.web;
 
+import com.murat.kredibasvuru.common.BusinessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -21,6 +22,12 @@ public class GlobalExceptionHandler {
                         fieldErrors.put(fieldError.getField(), fieldError.getDefaultMessage())
                 );
         problemDetail.setProperty("errors", fieldErrors);
+        return problemDetail;
+    }
+
+    @ExceptionHandler(BusinessException.class)
+    public ProblemDetail handleBusinessException(BusinessException e) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
         return problemDetail;
     }
 }
