@@ -56,7 +56,7 @@ public class CreditApplicationControllerTest {
     }
 
     @Test
-    void shouldReturn400_whenCustomerNameIsEmpty() throws Exception {
+    void shouldReturn400_whenServiceThrowsBusinessException() throws Exception {
 
         when(creditApplicationService.submit(any(), any())).thenThrow(new BusinessException("Business exception"));
 
